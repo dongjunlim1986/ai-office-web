@@ -14,12 +14,11 @@
     claude: { label: "클로드", short: "👑", role: "head" },
     pickle: { label: "피클AI", short: "ㅍ" },
     muse: { label: "메타 뮤즈", short: "ㅁ" },
-    bird: { label: "버드", short: "ㅂ" },
     gemini: { label: "제미나이", short: "ㄱ" },
     grok: { label: "그록", short: "그" }
   };
   const ALIAS = { web: "muse", "agent-room": "muse", agent_room: "muse" };
-  const WORKERS = ["pickle", "muse", "bird", "gemini", "grok"];
+  const WORKERS = ["pickle", "muse", "gemini", "grok"];
   const JOB_STATUS = {
     dispatched: "배분됨",
     running: "진행 중",
@@ -161,7 +160,7 @@
       p.classList.toggle("active", Number(p.dataset.turns) === meetingTurns);
     });
     if (meetingMode) {
-      $("composer-hint").textContent = `자동 회의 모드 (${meetingTurns}턴) · 뮤즈 → 피클 → 버드 → 제미나이 → 그록 → 클로드 순으로 이어집니다.`;
+      $("composer-hint").textContent = `자동 회의 모드 (${meetingTurns}턴) · 뮤즈 → 피클 → 제미나이 → 그록 → 클로드 순으로 이어집니다.`;
       $("room-input").placeholder = `자동 회의(${meetingTurns}턴) 주제를 입력하세요`;
     } else {
       $("composer-hint").textContent = "질문은 클로드(헤드)가 받아 조율합니다.";
@@ -333,8 +332,8 @@
             <span class="jc-status st-${job.status}">${status}</span>
           </div>
           <div class="jc-brief">${escapeHtml(job.brief || "")}</div>
-          <div class="jc-tasks">${tasks}</div>
           ${summary}
+          <div class="jc-tasks">${tasks}</div>
           <div class="jc-meta">${escapeHtml(job.id)} · ${formatTime(job.created_at)} · 배분 ${job.targets.length}명</div>
         </div>`;
     }).join("");

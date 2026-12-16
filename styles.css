@@ -95,7 +95,7 @@ html, body {
   display: flex; flex-direction: column; gap: 10px;
 }
 
-/* 말풍선 & 아바타 (6인) */
+/* 말풍선 & 아바타 (5인) */
 .msg-row { display: flex; align-items: flex-start; gap: 7px; max-width: 100%; }
 .msg-row.me { flex-direction: row-reverse; }
 .avatar {
@@ -107,7 +107,6 @@ html, body {
 .av-claude { background: #FED7AA; color: #7C2D12; }
 .av-pickle { background: #A7F3D0; color: #065F46; }
 .av-muse { background: #DDD6FE; color: #4C1D95; }
-.av-bird { background: #BAE6FD; color: #075985; }
 .av-gemini { background: #FBCFE8; color: #9D174D; }
 .av-grok { background: #E2E8F0; color: #0F172A; }
 
@@ -129,7 +128,6 @@ html, body {
 .b-claude { background: #FFEDD5; color: #7C2D12; border-top-left-radius: 4px; }
 .b-pickle { background: #D1FAE5; color: #064E3B; border-top-left-radius: 4px; }
 .b-muse { background: #EDE9FE; color: #2E1065; border-top-left-radius: 4px; }
-.b-bird { background: #E0F2FE; color: #0C4A6E; border-top-left-radius: 4px; }
 .b-gemini { background: #FCE7F3; color: #831843; border-top-left-radius: 4px; }
 .b-grok { background: #F1F5F9; color: #0F172A; border-top-left-radius: 4px; }
 .time-meta { font-size: 10px; color: #4B5563; margin-top: 3px; }
@@ -143,7 +141,6 @@ html, body {
 .chip-claude { background: #FFF7ED; color: #9A3412; border-color: #FDBA74; }
 .chip-pickle { background: #ECFDF5; color: #065F46; border-color: #6EE7B7; }
 .chip-muse { background: #F5F3FF; color: #5B21B6; border-color: #C4B5FD; }
-.chip-bird { background: #F0F9FF; color: #075985; border-color: #7DD3FC; }
 .chip-gemini { background: #FDF2F8; color: #9D174D; border-color: #F9A8D4; }
 .chip-grok { background: #F1F5F9; color: #0F172A; border-color: #CBD5E1; }
 
