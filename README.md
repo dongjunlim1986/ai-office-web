@@ -8,7 +8,8 @@
 | --- | --- |
 | `index.html` | 화면 구조 (채팅방 / 지시·오케스트레이션 탭) |
 | `app.js` | 릴레이 API 호출, 5인 말풍선·배지, 작업(job) 현황 렌더 |
-| `styles.css` | 5인 색상·아바타·작업 카드 스타일 |
+| `award.js` | 최종 종합 어워드급 브리핑(계산자 Slide Rule) 파서·조판·복사 (AwardKit) |
+| `styles.css` | 5인 색상·아바타·작업 카드·어워드 브리핑(`.aw`) 스타일 |
 | `config.js` | 공개 설정 (Google OAuth 클라이언트 ID, 릴레이 URL) |
 
 ## 화면

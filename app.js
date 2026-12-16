@@ -48,6 +48,34 @@
 
   const $ = (id) => document.getElementById(id);
 
+  if (window.AwardKit) AwardKit.init();
+
+  function fmtBriefDate(iso) {
+    const d = iso ? new Date(iso) : new Date();
+    const dd = isNaN(d.getTime()) ? new Date() : d;
+    const wd = ["일", "월", "화", "수", "목", "금", "토"];
+    return `${dd.getMonth() + 1}월 ${dd.getDate()}일 ${wd[dd.getDay()]}요일`;
+  }
+
+  /* 최종 종합 판별: kind=summary, 완료된 summary_request, 그리고 회의 뒤 자동화가 남기는
+     '[클로드 최종 종합] …' 지시 답변까지 같은 어워드 브리핑으로 조판한다. */
+  function isSummaryItem(it) {
+    const kind = it.kind || "instruction";
+    if (kind === "summary") return true;
+    if (kind === "summary_request") return it.status === "done" && !!it.reply;
+    if (kind === "instruction" && agentOf(it.source) === "claude" && it.status === "done" && it.reply) {
+      const msg = String(it.message || "");
+      const ttl = String(it.title || "");
+      return /^\s*\[\s*클로드\s*최종\s*(?:종합|브리핑)\s*\]/.test(msg) || /클로드\s*최종\s*(?:종합|브리핑)\s*$/.test(ttl);
+    }
+    return false;
+  }
+
+  function awardRender(src, opts) {
+    if (window.AwardKit) return AwardKit.render(src, opts);
+    return `<div class="aw-fallback">${escapeHtml(src)}</div>`;
+  }
+
   function getToken() {
     return sessionStorage.getItem(SS_TOKEN) || "";
   }
@@ -221,6 +249,7 @@
       const isMeeting = (it.max_turns || 1) >= 2;
       const turnBadge = isMeeting ? `<span class="turn-tag">회의 ${it.turn_index}/${it.max_turns}</span>` : "";
       const kind = it.kind || "instruction";
+      const summaryLike = isSummaryItem(it);
 
       if (kind === "task") {
         html += `
@@ -246,7 +275,7 @@
         } else {
           html += meetingBadge(it);
         }
-      } else if (kind !== "summary") {
+      } else if (!summaryLike) {
         const fromLabel = it.batch_id ? "전체 지시" : agentLabel(it.source);
         html += `
           <div class="msg-row me">
@@ -261,12 +290,15 @@
 
       if (it.status === "done" && it.reply) {
         const id = agentOf(it.source);
+        const content = summaryLike
+          ? awardRender(it.reply, { id: "item:" + it.id, date: fmtBriefDate(it.replied_at || it.created_at) })
+          : escapeHtml(it.reply);
         html += `
           <div class="msg-row">
             <div class="avatar av-${id}">${AGENTS[id].short}</div>
             <div class="msg-col">
-              <div class="sender-line">${agentChip(it.source)}${turnBadge}${kind === "summary" ? '<span class="turn-tag">최종 종합</span>' : ""}</div>
-              <div class="bubble b-${id}">${escapeHtml(it.reply)}</div>
+              <div class="sender-line">${agentChip(it.source)}${turnBadge}${summaryLike ? '<span class="turn-tag">최종 종합</span>' : ""}</div>
+              <div class="bubble b-${id}${summaryLike ? " bubble-summary" : ""}">${content}</div>
               <div class="time-meta">${formatTime(it.replied_at)}</div>
             </div>
           </div>`;
@@ -275,7 +307,10 @@
       }
     }
 
-    feed.innerHTML = html || `<div class="relay-badge-row"><span class="relay-badge">아직 대화가 없어요. 첫 주제를 보내보세요.</span></div>`;
+    const feedHtml = html || `<div class="relay-badge-row"><span class="relay-badge">아직 대화가 없어요. 첫 주제를 보내보세요.</span></div>`;
+    /* 20~28초 폴링마다 통째로 갈아 끼우면 복사 '복사됨', 코드 펼침, 계산자 재생이 초기화된다.
+       내용이 바뀐 경우에만 교체한다. */
+    if (feed._lastHtml !== feedHtml) { feed.innerHTML = feedHtml; feed._lastHtml = feedHtml; if (window.AwardKit) AwardKit.sync(feed); }
     $("room-status").textContent = hasPending ? "답변을 기다리는 중" : "28초마다 자동 동기화";
     feed.scrollTop = feed.scrollHeight;
     renderCrew(items);
@@ -304,10 +339,11 @@
   function renderJobs(jobs) {
     const list = $("job-list");
     if (!jobs.length) {
-      list.innerHTML = `<div class="relay-badge-row"><span class="relay-badge">아직 배분된 작업이 없습니다.</span></div>`;
+      const empty = `<div class="relay-badge-row"><span class="relay-badge">아직 배분된 작업이 없습니다.</span></div>`;
+      if (list._lastHtml !== empty) { list.innerHTML = empty; list._lastHtml = empty; if (window.AwardKit) AwardKit.sync(list); }
       return;
     }
-    list.innerHTML = jobs.map((job) => {
+    const jobsHtml = jobs.map((job) => {
       const status = JOB_STATUS[job.status] || job.status;
       const tasks = (job.tasks || []).map((t) => {
         const done = t.status === "done";
@@ -321,7 +357,7 @@
           </div>`;
       }).join("");
       const summary = job.summary
-        ? `<div class="job-summary"><div class="js-head">${agentChip("claude")} 최종 종합</div><div class="js-body">${escapeHtml(job.summary)}</div></div>`
+        ? `<div class="job-summary">${awardRender(job.summary, { id: "job:" + job.id, date: fmtBriefDate(job.summarized_at || job.updated_at || job.created_at) })}</div>`
         : job.status === "reviewing"
         ? `<div class="job-wait">🧠 클로드가 종합을 작성 중입니다.</div>`
         : "";
@@ -337,6 +373,8 @@
           <div class="jc-meta">${escapeHtml(job.id)} · ${formatTime(job.created_at)} · 배분 ${job.targets.length}명</div>
         </div>`;
     }).join("");
+    /* 같으면 DOM을 그대로 두어 복사/펼침/계산자 상태를 지킨다 */
+    if (list._lastHtml !== jobsHtml) { list.innerHTML = jobsHtml; list._lastHtml = jobsHtml; if (window.AwardKit) AwardKit.sync(list); }
   }
 
   async function refreshJobs() {
