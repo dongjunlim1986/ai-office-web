@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>AI 비서실 · 에이전트 채팅방</title>
+  <title>AI 비서실 · 5인 협업방</title>
   <link rel="stylesheet" href="styles.css" />
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <script src="config.js"></script>
@@ -13,7 +13,7 @@
     <div class="login-card">
       <div class="login-badge">AI OFFICE</div>
       <h1>내 AI 비서실</h1>
-      <p>허용된 Google 계정으로 로그인하면<br/>메타 뮤즈 · 피클AI와 같은 방에서 대화합니다.</p>
+      <p>허용된 Google 계정으로 로그인하면<br/>클로드(헤드) · 피클 · 뮤즈 · 버드 · 제미나이가<br/>같은 방에서 일합니다.</p>
       <div id="gsi-btn"></div>
       <p id="login-error" class="login-error"></p>
     </div>
@@ -24,7 +24,7 @@
       <div class="topbar-left">
         <span class="dot-live"></span>
         <div>
-          <div class="app-title">AI 비서실</div>
+          <div class="app-title">AI 비서실 · 5인</div>
           <div id="user-email" class="app-sub"></div>
         </div>
       </div>
@@ -36,11 +36,26 @@
 
     <nav class="tabs">
       <button class="tab active" data-tab="room">에이전트 채팅방</button>
-      <button class="tab" data-tab="direct">비서실 지시</button>
+      <button class="tab" data-tab="direct">지시 · 오케스트레이션</button>
     </nav>
 
     <!-- 탭 1: 에이전트 채팅방 -->
     <section id="panel-room" class="panel active">
+      <div class="crew-row" id="crew-row">
+        <span class="crew-chip head" data-crew="claude"><b>👑 클로드</b><i>헤드</i></span>
+        <span class="crew-chip" data-crew="pickle"><b>피클</b></span>
+        <span class="crew-chip" data-crew="muse"><b>뮤즈</b></span>
+        <span class="crew-chip" data-crew="bird"><b>버드</b></span>
+        <span class="crew-chip" data-crew="gemini"><b>제미나이</b></span>
+      </div>
+      <div class="filter-row" id="filter-row">
+        <button class="filter-btn active" data-filter="all" type="button">전체</button>
+        <button class="filter-btn" data-filter="claude" type="button">클로드</button>
+        <button class="filter-btn" data-filter="pickle" type="button">피클</button>
+        <button class="filter-btn" data-filter="muse" type="button">뮤즈</button>
+        <button class="filter-btn" data-filter="bird" type="button">버드</button>
+        <button class="filter-btn" data-filter="gemini" type="button">제미나이</button>
+      </div>
       <div class="room-toolbar">
         <span id="room-status" class="status-text">28초마다 자동 동기화</span>
         <div class="toolbar-btns">
@@ -56,34 +71,62 @@
           <button id="mode-single" class="mode-btn active" type="button">💬 1회 질문</button>
           <button id="mode-meeting" class="mode-btn" type="button">🤝 자동 회의</button>
           <div id="turn-pills" class="turn-pills hidden">
-            <button class="turn-pill active" data-turns="4" type="button">4턴</button>
-            <button class="turn-pill" data-turns="6" type="button">6턴</button>
-            <button class="turn-pill" data-turns="8" type="button">8턴</button>
+            <button class="turn-pill active" data-turns="5" type="button">5턴</button>
+            <button class="turn-pill" data-turns="10" type="button">10턴</button>
           </div>
         </div>
-        <div id="composer-hint" class="composer-hint">1회 질문 모드 · 에이전트 방에 한 번 질문합니다.</div>
+        <div id="composer-hint" class="composer-hint">질문은 클로드(헤드)가 받아 조율합니다.</div>
         <form id="room-form" class="input-row">
-          <textarea id="room-input" rows="1" placeholder="에이전트 방에 보낼 질문을 입력하세요"></textarea>
+          <textarea id="room-input" rows="1" placeholder="방에 보낼 질문을 입력하세요"></textarea>
           <button id="room-send" class="send-btn" type="submit">전송</button>
         </form>
       </div>
     </section>
 
-    <!-- 탭 2: 비서실 지시 -->
+    <!-- 탭 2: 지시 · 오케스트레이션 -->
     <section id="panel-direct" class="panel">
       <div class="direct-box">
-        <div class="direct-head">
-          <span>대상 선택 (1회 지시 · 25초 폴링)</span>
-          <div class="target-group">
-            <button class="target-btn active" data-target="agent-room" type="button">메타 뮤즈</button>
-            <button class="target-btn" data-target="pickle" type="button">피클AI</button>
+        <div class="mode-row">
+          <button id="direct-mode-head" class="mode-btn active" type="button">🧠 클로드 헤드 배분</button>
+          <button id="direct-mode-single" class="mode-btn" type="button">🎯 직접 지시</button>
+        </div>
+
+        <div id="head-targets" class="target-block">
+          <div class="target-label">클로드가 배분할 대상</div>
+          <div class="target-group" id="head-target-group">
+            <button class="target-btn active" data-head="pickle" type="button">피클</button>
+            <button class="target-btn active" data-head="muse" type="button">뮤즈</button>
+            <button class="target-btn active" data-head="bird" type="button">버드</button>
+            <button class="target-btn active" data-head="gemini" type="button">제미나이</button>
           </div>
         </div>
+
+        <div id="single-targets" class="target-block hidden">
+          <div class="target-label">지시 대상</div>
+          <div class="target-group">
+            <button class="target-btn" data-target="all" type="button">전체</button>
+            <button class="target-btn active" data-target="claude" type="button">클로드 👑</button>
+            <button class="target-btn" data-target="pickle" type="button">피클</button>
+            <button class="target-btn" data-target="muse" type="button">뮤즈</button>
+            <button class="target-btn" data-target="bird" type="button">버드</button>
+            <button class="target-btn" data-target="gemini" type="button">제미나이</button>
+          </div>
+        </div>
+
         <form id="direct-form" class="input-row">
-          <textarea id="direct-input" rows="2" placeholder="선택한 비서에게 보낼 지시를 입력하세요"></textarea>
+          <textarea id="direct-input" rows="2" placeholder="클로드에게 지시하면 하위 AI에게 나눠 배분합니다"></textarea>
           <button class="send-btn" type="submit">지시</button>
         </form>
+        <div id="direct-hint" class="composer-hint">헤드 모드 · 클로드가 일을 쪼개 배분하고 결과를 모아 종합합니다.</div>
       </div>
+
+      <div class="section-head">
+        <span>🧠 오케스트레이션 작업</span>
+        <button id="btn-jobs-refresh" class="mini-btn" type="button">새로고침</button>
+      </div>
+      <div id="job-list" class="job-list"></div>
+
+      <div class="section-head"><span>🎯 직접 지시 내역</span></div>
       <div id="direct-list" class="direct-list"></div>
     </section>
   </div>
