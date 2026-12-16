@@ -95,7 +95,7 @@ html, body {
   display: flex; flex-direction: column; gap: 10px;
 }
 
-/* 말풍선 & 아바타 (5인) */
+/* 말풍선 & 아바타 (6인) */
 .msg-row { display: flex; align-items: flex-start; gap: 7px; max-width: 100%; }
 .msg-row.me { flex-direction: row-reverse; }
 .avatar {
@@ -109,6 +109,7 @@ html, body {
 .av-muse { background: #DDD6FE; color: #4C1D95; }
 .av-bird { background: #BAE6FD; color: #075985; }
 .av-gemini { background: #FBCFE8; color: #9D174D; }
+.av-grok { background: #E2E8F0; color: #0F172A; }
 
 .msg-col { display: flex; flex-direction: column; max-width: 80%; min-width: 0; }
 .msg-row.me .msg-col { align-items: flex-end; }
@@ -130,6 +131,7 @@ html, body {
 .b-muse { background: #EDE9FE; color: #2E1065; border-top-left-radius: 4px; }
 .b-bird { background: #E0F2FE; color: #0C4A6E; border-top-left-radius: 4px; }
 .b-gemini { background: #FCE7F3; color: #831843; border-top-left-radius: 4px; }
+.b-grok { background: #F1F5F9; color: #0F172A; border-top-left-radius: 4px; }
 .time-meta { font-size: 10px; color: #4B5563; margin-top: 3px; }
 
 /* 에이전트 배지 */
@@ -143,6 +145,7 @@ html, body {
 .chip-muse { background: #F5F3FF; color: #5B21B6; border-color: #C4B5FD; }
 .chip-bird { background: #F0F9FF; color: #075985; border-color: #7DD3FC; }
 .chip-gemini { background: #FDF2F8; color: #9D174D; border-color: #F9A8D4; }
+.chip-grok { background: #F1F5F9; color: #0F172A; border-color: #CBD5E1; }
 
 /* 가운데 배지 / 회의 흐름 */
 .relay-badge-row { display: flex; justify-content: center; margin: 2px 0; }

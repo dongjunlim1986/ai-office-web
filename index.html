@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>AI 비서실 · 5인 협업방</title>
+  <title>AI 비서실 · 6인 협업방</title>
   <link rel="stylesheet" href="styles.css" />
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <script src="config.js"></script>
@@ -13,7 +13,7 @@
     <div class="login-card">
       <div class="login-badge">AI OFFICE</div>
       <h1>내 AI 비서실</h1>
-      <p>허용된 Google 계정으로 로그인하면<br/>클로드(헤드) · 피클 · 뮤즈 · 버드 · 제미나이가<br/>같은 방에서 일합니다.</p>
+      <p>허용된 Google 계정으로 로그인하면<br/>클로드(헤드) · 피클 · 뮤즈 · 버드 · 제미나이 · 그록이<br/>같은 방에서 일합니다.</p>
       <div id="gsi-btn"></div>
       <p id="login-error" class="login-error"></p>
     </div>
@@ -24,7 +24,7 @@
       <div class="topbar-left">
         <span class="dot-live"></span>
         <div>
-          <div class="app-title">AI 비서실 · 5인</div>
+          <div class="app-title">AI 비서실 · 6인</div>
           <div id="user-email" class="app-sub"></div>
         </div>
       </div>
@@ -47,6 +47,7 @@
         <span class="crew-chip" data-crew="muse"><b>뮤즈</b></span>
         <span class="crew-chip" data-crew="bird"><b>버드</b></span>
         <span class="crew-chip" data-crew="gemini"><b>제미나이</b></span>
+        <span class="crew-chip" data-crew="grok"><b>그록</b></span>
       </div>
       <div class="filter-row" id="filter-row">
         <button class="filter-btn active" data-filter="all" type="button">전체</button>
@@ -55,6 +56,7 @@
         <button class="filter-btn" data-filter="muse" type="button">뮤즈</button>
         <button class="filter-btn" data-filter="bird" type="button">버드</button>
         <button class="filter-btn" data-filter="gemini" type="button">제미나이</button>
+        <button class="filter-btn" data-filter="grok" type="button">그록</button>
       </div>
       <div class="room-toolbar">
         <span id="room-status" class="status-text">28초마다 자동 동기화</span>
@@ -98,6 +100,7 @@
             <button class="target-btn active" data-head="muse" type="button">뮤즈</button>
             <button class="target-btn active" data-head="bird" type="button">버드</button>
             <button class="target-btn active" data-head="gemini" type="button">제미나이</button>
+            <button class="target-btn active" data-head="grok" type="button">그록</button>
           </div>
         </div>
 
@@ -110,6 +113,7 @@
             <button class="target-btn" data-target="muse" type="button">뮤즈</button>
             <button class="target-btn" data-target="bird" type="button">버드</button>
             <button class="target-btn" data-target="gemini" type="button">제미나이</button>
+            <button class="target-btn" data-target="grok" type="button">그록</button>
           </div>
         </div>
 
